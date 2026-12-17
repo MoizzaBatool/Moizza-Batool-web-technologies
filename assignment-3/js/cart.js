@@ -2,17 +2,27 @@ const list = document.querySelector('#cart-list');
 const form = document.querySelector('#checkout-form');
 const message = document.querySelector('#message');
 
+// copy one row from the <template> in cart.html and fill in the item
+function createCartRow(item) {
+  const row = document.querySelector('#cart-item-template').content.cloneNode(true);
+  const img = row.querySelector('[data-field="image"]');
+  img.src = item.image;
+  img.alt = item.name;
+  row.querySelector('[data-field="label"]').textContent = `${item.name} ($${item.price.toFixed(2)})`;
+  const qty = row.querySelector('input');
+  qty.value = item.quantity;
+  qty.dataset.id = item.id;
+  row.querySelector('button').dataset.remove = item.id;
+  return row;
+}
+
 function renderCart() {
   const cart = getCart();
-  list.innerHTML = cart.length === 0 ? '<li>Your cart is empty.</li>' : cart.map((item) => `
-    <li class="cart-item">
-      <img src="${item.image}" class="cart-item-img" alt="${item.name}">
-      <div class="cart-item-info">
-        <p>${item.name} ($${item.price.toFixed(2)})</p>
-        <input type="number" min="1" value="${item.quantity}" data-id="${item.id}" aria-label="Quantity">
-        <button class="btn btn-link remove-btn" data-remove="${item.id}">Remove</button>
-      </div>
-    </li>`).join('');
+  if (cart.length === 0) {
+    list.replaceChildren(document.querySelector('#cart-empty-template').content.cloneNode(true));
+  } else {
+    list.replaceChildren(...cart.map(createCartRow));
+  }
   const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
   document.querySelector('#total').textContent = `$${total.toFixed(2)}`;
 }

@@ -27,6 +27,19 @@
     </div>
   </main>
   <div id="footer"></div>
+  <!-- layout of one product card, copied by js/products.js -->
+  <template id="product-card-template">
+    <div class="col">
+      <article class="card product-card">
+        <a data-field="image-link" href="#"><img data-field="image" class="card-img-top" alt=""></a>
+        <div class="card-body">
+          <h2 class="h6"><a data-field="name" class="product-name" href="#"></a></h2>
+          <p class="price" data-field="price"></p>
+          <button class="btn btn-cart">Add to Cart</button>
+        </div>
+      </article>
+    </div>
+  </template>
   <script src="js/common.js"></script>
   <script src="js/products.js"></script>
 </body>

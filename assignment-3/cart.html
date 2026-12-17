@@ -29,6 +29,20 @@
     </div>
   </main>
   <div id="footer"></div>
+  <!-- layouts used by js/cart.js -->
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <img data-field="image" class="cart-item-img" alt="">
+      <div class="cart-item-info">
+        <p data-field="label"></p>
+        <input type="number" min="1" aria-label="Quantity">
+        <button class="btn btn-link remove-btn">Remove</button>
+      </div>
+    </li>
+  </template>
+  <template id="cart-empty-template">
+    <li>Your cart is empty.</li>
+  </template>
   <script src="js/common.js"></script>
   <script src="js/cart.js"></script>
 </body>

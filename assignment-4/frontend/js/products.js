@@ -1,23 +1,30 @@
 // Home page: load products from the API and draw the grid
 const grid = document.querySelector('#product-grid');
+const cardTemplate = document.querySelector('#product-card-template');
 let products = [];
+
+// copy the card layout from the <template> in index.html and fill in one product
+function createCard(p) {
+  const card = cardTemplate.content.cloneNode(true);
+  const link = `product.html?id=${p._id}`;
+  card.querySelector('[data-field="image-link"]').href = link;
+  const img = card.querySelector('[data-field="image"]');
+  img.src = p.image;
+  img.alt = p.name;
+  const name = card.querySelector('[data-field="name"]');
+  name.href = link;
+  name.textContent = p.name;
+  card.querySelector('[data-field="price"]').textContent = `$${p.price.toFixed(2)}`;
+  card.querySelector('button').dataset.id = p._id;
+  return card;
+}
 
 async function loadProducts() {
   try {
     const res = await fetch('/api/products');
     if (!res.ok) throw new Error();
     products = (await res.json()).data;
-    grid.innerHTML = products.map((p) => `
-      <div class="col">
-        <article class="card product-card">
-          <a href="product.html?id=${p._id}"><img src="${p.image}" class="card-img-top" alt="${p.name}"></a>
-          <div class="card-body">
-            <h2 class="h6"><a class="product-name" href="product.html?id=${p._id}">${p.name}</a></h2>
-            <p class="price">$${p.price.toFixed(2)}</p>
-            <button class="btn btn-cart" data-id="${p._id}">Add to Cart</button>
-          </div>
-        </article>
-      </div>`).join('');
+    grid.replaceChildren(...products.map(createCard));
   } catch (error) {
     document.querySelector('#message').textContent = 'Could not load products.';
   }

@@ -9,25 +9,25 @@
 - **Name:** Amazon
 - **URL:** https://www.amazon.com
 
-The same reference site and design as Assignments 2 and 3. In this assignment the product data moves from `products.json` into a MongoDB database, and an Express server provides a REST API, user accounts and order storage.
+The same reference site and design as Assignments 2 and 3. In this assignment the product data moves from `products.json` into a MongoDB database, and an Express server provides a REST API, user accounts and order storage. As in Assignment 3, **no HTML is written inside JavaScript files**: the shared header and footer are in `frontend/partials/`, and the repeated layouts (product card, product detail, cart row) are `<template>` tags inside the HTML pages.
 
 ## Pages
 
 ### 1. `index.html` – Homepage
 
-- Shared header and footer, with a **Login** / **Logout** link that changes depending on the session.
-- Product grid loaded from `GET /api/products`.
+- Shared header and footer loaded from `partials/header.html` and `partials/footer.html`, with a **Login** / **Logout** link that changes depending on the session.
+- Product grid loaded from `GET /api/products`. Each card is copied from `<template id="product-card-template">` and filled in with the product's values.
 - Add to Cart buttons and links to the product page.
 
 ### 2. `product.html` – Product Detail Page
 
 - Loads one product from `GET /api/products/:id` using the `id` in the URL.
-- Image, name, price, description, quantity selector and Add to Cart button.
+- Image, name, price, description, quantity selector and Add to Cart button, filled into `<template id="product-detail-template">`.
 - Shows the server's error message if the product does not exist.
 
 ### 3. `cart.html` – Cart and Checkout
 
-- Cart is kept in `localStorage` (change quantity, remove items, total).
+- Cart is kept in `localStorage` (change quantity, remove items, total). Each row is copied from `<template id="cart-item-template">`, and an empty cart uses `<template id="cart-empty-template">`.
 - Checkout form validated in the browser with regular expressions (name, email, phone, address).
 - The order is sent to `POST /api/orders`. If the user is not logged in, they are redirected to the login page.
 
@@ -90,18 +90,30 @@ Responses are JSON: successful ones use `{ "data": ... }` and errors use `{ "err
 
 ## Front End Changes from Assignment 3
 
-- `fetch('products.json')` was replaced by `fetch('/api/...')` calls.
+- `fetch('products.json')` was replaced by `fetch('/api/...')` calls, and the product list is now read from `data` in the JSON reply.
 - Added `register.html`, `login.html` and `js/auth.js`.
-- `common.js` now calls `/api/auth/me` to show Login or Logout in the header, and logout calls `/api/auth/logout`.
-- `cart.js` now sends the order to the server instead of only clearing the cart.
+- `common.js` now calls `/api/auth/me` to show Login or Logout in the header, and logout calls `/api/auth/logout`. Both links are written in `partials/header.html` with the `hidden` attribute, and JavaScript only un-hides the right one.
+- `cart.js` now sends the order to the server instead of only clearing the cart, and sends the user to `login.html` on a 401 reply.
 - Product ids are now MongoDB `_id` values.
+
+### No HTML inside JavaScript
+
+| What                      | Where it lives                                      | What JavaScript does                                             |
+| ------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
+| Header and footer         | `frontend/partials/header.html` and `footer.html`   | `common.js` fetches both with `Promise.all` and inserts them     |
+| Login and Logout links    | Inside `partials/header.html`                       | `showAccount()` un-hides the right one after `/api/auth/me`      |
+| Product card              | `<template>` in `index.html`                        | `products.js` clones it once per product                         |
+| Product detail            | `<template>` in `product.html`                      | `product.js` clones it and fills in the product                  |
+| Cart rows and empty cart  | `<template>` elements in `cart.html`                | `cart.js` clones one row per item                                |
+
+JavaScript copies a template with `cloneNode(true)`, fills in the values with `textContent`, `src`, `href` and `dataset`, and adds the result with `replaceChildren`. Because values go in as text, product data is never treated as HTML. `updateCount()` and `showAccount()` run only after the header has been loaded, because they use elements inside it.
 
 ## Technologies Used
 
 - **Node.js 20+**, **Express 5**
 - **MongoDB** with **Mongoose**
 - **express-session**, **bcryptjs**, **dotenv**, **nodemon** (development)
-- **HTML5**, **CSS3**, **Bootstrap 5.3.3** (local) and plain JavaScript on the front end
+- **HTML5** (including `<template>`), **CSS3**, **Bootstrap 5.3.3** (local) and plain JavaScript on the front end
 
 ## Project Structure
 
@@ -130,6 +142,9 @@ assignment-4/
     ├── css/
     │   ├── bootstrap.min.css
     │   └── style.css
+    ├── partials/
+    │   ├── header.html
+    │   └── footer.html
     ├── js/
     │   ├── common.js
     │   ├── products.js
@@ -162,7 +177,7 @@ assignment-4/
    npm run dev
    ```
 
-4. Open **http://localhost:5000** in a browser. The server also serves the frontend, so there is no need for Live Server.
+4. Open **http://localhost:5000** in a browser. The server also serves the frontend (including the `partials/` files), so there is no need for Live Server.
 
 `npm start` runs the server without nodemon. `npm run seed` clears the products collection and adds the 8 products again.
 

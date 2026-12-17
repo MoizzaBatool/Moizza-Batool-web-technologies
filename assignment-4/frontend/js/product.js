@@ -8,20 +8,16 @@ async function loadProduct() {
     return;
   }
   const p = body.data;
-  document.querySelector('#product-detail').innerHTML = `
-    <div class="col-md-6 text-center"><img src="${p.image}" class="product-detail-img" alt="${p.name}"></div>
-    <div class="col-md-6">
-      <h1 class="h3">${p.name}</h1>
-      <p class="price">$${p.price.toFixed(2)}</p>
-      <p>${p.description}</p>
-      <div class="qty-row">
-        <label for="quantity">Quantity:</label>
-        <select id="quantity" class="form-select">
-          ${[1, 2, 3, 4, 5].map((n) => `<option>${n}</option>`).join('')}
-        </select>
-      </div>
-      <button class="btn btn-cart" id="add">Add to Cart</button>
-    </div>`;
+  // copy the layout from the <template> in product.html and fill in the product
+  const detail = document.querySelector('#product-detail-template').content.cloneNode(true);
+  const img = detail.querySelector('[data-field="image"]');
+  img.src = p.image;
+  img.alt = p.name;
+  detail.querySelector('[data-field="name"]').textContent = p.name;
+  detail.querySelector('[data-field="price"]').textContent = `$${p.price.toFixed(2)}`;
+  detail.querySelector('[data-field="description"]').textContent = p.description;
+  document.querySelector('#product-detail').replaceChildren(detail);
+
   document.querySelector('#add').addEventListener('click', () => {
     addToCart(p, Number(document.querySelector('#quantity').value));
   });

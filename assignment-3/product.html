@@ -12,6 +12,26 @@
   <div id="header"></div>
   <main class="container my-4"><p id="message"></p><div class="row g-4 product-detail" id="product-detail"></div></main>
   <div id="footer"></div>
+  <!-- layout of the product detail, copied by js/product.js -->
+  <template id="product-detail-template">
+    <div class="col-md-6 text-center"><img data-field="image" class="product-detail-img" alt=""></div>
+    <div class="col-md-6">
+      <h1 class="h3" data-field="name"></h1>
+      <p class="price" data-field="price"></p>
+      <p data-field="description"></p>
+      <div class="qty-row">
+        <label for="quantity">Quantity:</label>
+        <select id="quantity" class="form-select">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+        </select>
+      </div>
+      <button class="btn btn-cart" id="add">Add to Cart</button>
+    </div>
+  </template>
   <script src="js/common.js"></script>
   <script src="js/product.js"></script>
 </body>
