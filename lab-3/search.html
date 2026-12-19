@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Search</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 420px; margin: 2rem auto; padding: 0 1rem; }
+      input { width: 100%; box-sizing: border-box; padding: 0.5rem; font-size: 1rem; }
+      #no-results { color: #b00020; }
+    </style>
+  </head>
+  <body>
+    <h1>Live Search</h1>
+
+    <label for="search">Search products</label>
+    <input type="search" id="search" placeholder="Type to filter..." autocomplete="off" />
+
+    <ul id="product-list"></ul>
+    <p id="no-results" hidden>No products found.</p>
+
+    <script src="search.js"></script>
+  </body>
+</html>

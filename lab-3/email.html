@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Validation</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 420px; margin: 2rem auto; padding: 0 1rem; }
+      input { width: 100%; box-sizing: border-box; padding: 0.5rem; font-size: 1rem; border: 2px solid #999; }
+      input.valid { border-color: green; }
+      input.invalid { border-color: red; }
+      #email-message { min-height: 1.5rem; margin-top: 0.5rem; }
+      #email-message.valid { color: green; }
+      #email-message.invalid { color: red; }
+    </style>
+  </head>
+  <body>
+    <h1>Email Validation</h1>
+
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="name@example.com" autocomplete="off" />
+    <p id="email-message" aria-live="polite"></p>
+
+    <script src="email.js"></script>
+  </body>
+</html>

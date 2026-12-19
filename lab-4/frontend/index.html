@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products</title>
+  </head>
+  <body>
+    <h1>Products</h1>
+    <p id="status">Loading products...</p>
+    <ul id="product-list"></ul>
+
+    <script>
+      // Fetch the list from GET /api/products and show it on the page.
+      const statusMessage = document.getElementById("status");
+      const productList = document.getElementById("product-list");
+
+      async function loadProducts() {
+        try {
+          const response = await fetch("/api/products");
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          const products = await response.json();
+
+          productList.innerHTML = products
+            .map((product) => `<li>${product.name} - $${product.price.toFixed(2)}</li>`)
+            .join("");
+          statusMessage.hidden = true;
+        } catch (error) {
+          console.error("Could not load products:", error.message);
+          statusMessage.textContent = "Sorry, the products could not be loaded.";
+        }
+      }
+
+      loadProducts();
+    </script>
+  </body>
+</html>
