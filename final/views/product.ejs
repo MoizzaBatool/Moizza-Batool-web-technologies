@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+    <main class="container my-4">
+      <p><a class="back-link" href="/">&larr; Back to results</a></p>
+
+      <article class="product-detail">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 text-center">
+            <img src="<%= product.image %>" class="product-detail-img" alt="<%= product.name %>">
+          </div>
+
+          <div class="col-12 col-md-6">
+            <h1 class="h3"><%= product.name %></h1>
+            <p class="price price-lg">$<%= product.price.toFixed(2) %></p>
+            <p>Category: <%= product.category %></p>
+            <p class="<%= product.stock > 0 ? 'in-stock' : 'text-danger fw-bold' %>"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+            <% if (product.stock > 0 && product.stock < lowStock) { %><span class="badge text-bg-warning">Low stock</span><% } %>
+            <h2 class="h6">Description</h2>
+            <p><%= product.description %></p>
+
+            <div class="qty-row">
+              <label for="quantity">Quantity:</label>
+              <select id="quantity" name="quantity" class="form-select">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-cart btn-cart-lg">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <%- include('partials/footer') %>
