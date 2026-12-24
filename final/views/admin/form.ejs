@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<main class="container my-4">
+  <form action="<%= action %>" method="post" class="product-detail">
+    <h1 class="h3"><%= title %></h1>
+    <% if (errors.length) { %><div class="alert alert-danger"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div><% } %>
+    <% [['name','Name'],['price','Price'],['image','Image path (e.g. /images/box1_image.jpg)'],['stock','Stock']].forEach(([f,label]) => { %>
+      <label class="form-label" for="<%= f %>"><%= label %></label>
+      <input id="<%= f %>" name="<%= f %>" class="form-control mb-3" value="<%= values[f] %>">
+    <% }) %>
+    <label class="form-label" for="category">Category</label>
+    <select id="category" name="category" class="form-select mb-3">
+      <option value="">Choose a category</option>
+      <% categories.forEach(c => { %><option value="<%= c %>" <%= values.category === c ? 'selected' : '' %>><%= c %></option><% }) %>
+    </select>
+    <label class="form-label" for="description">Description</label>
+    <textarea id="description" name="description" class="form-control mb-3"><%= values.description %></textarea>
+    <button class="btn btn-cart">Save</button> <a class="back-link ms-2" href="/admin/products">Cancel</a>
+  </form>
+</main>
+<%- include('../partials/footer') %>
