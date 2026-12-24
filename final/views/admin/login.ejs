@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<main class="container my-4">
+  <form action="/admin/login" method="post" class="product-detail mx-auto" style="max-width:420px">
+    <h1 class="h3">Admin Login</h1>
+    <% messages.forEach(m => { %><div class="alert alert-danger"><%= m %></div><% }) %>
+    <label class="form-label" for="password">Password</label>
+    <input type="password" id="password" name="password" class="form-control mb-3">
+    <button class="btn btn-cart btn-cart-lg">Log in</button>
+  </form>
+</main>
+<%- include('../partials/footer') %>
