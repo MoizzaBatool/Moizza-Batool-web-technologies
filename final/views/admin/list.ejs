@@ -7,8 +7,8 @@
     <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
     <% products.forEach(p => { %>
     <tr><td><%= p.name %></td><td><%= p.category %></td><td>$<%= p.price.toFixed(2) %></td><td><%= p.stock %></td>
-      <td class="d-flex gap-2"><a class="btn btn-sm btn-cart" href="/admin/products/<%= p.id %>/edit">Edit</a>
-        <form action="/admin/products/<%= p.id %>/delete" method="post"><button class="btn btn-sm btn-danger">Delete</button></form></td></tr>
+      <td><div class="d-flex gap-2"><a class="btn btn-sm btn-cart" href="/admin/products/<%= p.id %>/edit">Edit</a>
+        <form action="/admin/products/<%= p.id %>/delete" method="post"><button class="btn btn-sm btn-danger">Delete</button></form></div></td></tr>
     <% }) %>
   </table></div>
 </div></main>
